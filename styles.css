@@ -1190,7 +1190,8 @@ button {
 }
 
 .phone-row__num {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: 1.22rem;
   font-weight: 700;
   color: var(--navy);
