@@ -179,9 +179,18 @@
       imgEl.alt = card.getAttribute('data-product-title') || '';
       if (indexEl) indexEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(visible.length).padStart(2, '0')}`;
       if (catEl) catEl.textContent = card.getAttribute('data-product-category') || 'Karam';
-      if (titleEl) titleEl.textContent = card.getAttribute('data-product-title') || '';
-      if (tamilEl) tamilEl.textContent = card.getAttribute('data-product-tamil') || '';
+      const titleText = card.getAttribute('data-product-title') || '';
+      const tamilText = card.getAttribute('data-product-tamil') || '';
+      if (titleEl) titleEl.textContent = titleText;
+      if (tamilEl) tamilEl.textContent = tamilText;
       if (descEl) descEl.textContent = card.getAttribute('data-product-desc') || '';
+      const waBtn = lightbox.querySelector('a[href*="wa.me/"]');
+      if (waBtn && titleText) {
+        const msg = tamilText
+          ? `Hello! I want to enquire about ${titleText} (${tamilText}) from SNR Varshinie — Keerthi Sweets & Snacks. Please share the details.`
+          : `Hello! I want to enquire about ${titleText} from SNR Varshinie — Keerthi Sweets & Snacks. Please share the details.`;
+        waBtn.href = `https://wa.me/919842788333?text=${encodeURIComponent(msg)}`;
+      }
     };
 
     const openLightbox = (card, trigger) => {

@@ -2085,6 +2085,22 @@ div[id] {
   border-color: var(--gold);
 }
 
+.product-card__btn--wa {
+  background: linear-gradient(135deg, #1FA355, #128C7E);
+  color: #FFFFFF;
+  border-color: rgba(247, 223, 158, 0.72);
+  padding: 0.36rem 0.92rem;
+  box-shadow: 0 8px 18px -10px rgba(18, 140, 126, 0.65);
+}
+
+.product-card__btn--wa:hover {
+  background: linear-gradient(135deg, #25D366, #149A8A);
+  color: #FFFFFF;
+  border-color: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -10px rgba(18, 140, 126, 0.78);
+}
+
 /* Balanced Order / Enquiry Feature Card inside the Grid */
 .product-order-card {
   grid-column: span 2;
@@ -2687,6 +2703,11 @@ div[id] {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(1.4rem, 3vw, 2rem);
   align-items: stretch;
+}
+
+.enquiry-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
 }
 
 .enquiry-card {
