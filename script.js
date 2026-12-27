@@ -131,22 +131,92 @@
     });
   }
 
-  /* Product category filter pills (supports future product sections) */
+  /* Product category filter pills (page-like animated view switch) */
   const categoryPills = Array.from(document.querySelectorAll('[data-filter-category]'));
   const productSections = Array.from(document.querySelectorAll('.products-section[data-category]'));
+  const catalogBand = document.querySelector('.heritage-band[aria-label="Shop products catalogue"]');
   if (categoryPills.length && productSections.length) {
+    // Inject a clean "Back to All Products" button inside each section header (shown only when filtered)
+    const backBtns = [];
+    productSections.forEach((section) => {
+      const copyWrap = section.querySelector('.products-section-head__copy');
+      if (!copyWrap || copyWrap.querySelector('.category-back-btn')) return;
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'category-back-btn';
+      backBtn.hidden = true;
+      backBtn.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg><span>All Products</span>';
+      backBtn.addEventListener('click', () => applyCategoryFilter('all', true, true));
+      copyWrap.prepend(backBtn);
+      backBtns.push(backBtn);
+    });
+
+    const applyCategoryFilter = (target, shouldScroll, animateTransition) => {
+      const isFiltered = target !== 'all';
+      categoryPills.forEach((p) => {
+        const active = p.getAttribute('data-filter-category') === target;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-pressed', String(active));
+      });
+
+      backBtns.forEach((btn) => {
+        btn.hidden = !isFiltered;
+      });
+
+      let firstVisible = null;
+      productSections.forEach((section) => {
+        const matches = target === 'all' || section.getAttribute('data-category') === target;
+        section.hidden = !matches;
+        section.classList.remove('is-first-visible', 'is-entering');
+        if (matches) {
+          if (!firstVisible) firstVisible = section;
+          section.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+          if (animateTransition && !prefersReducedMotion) {
+            void section.offsetWidth;
+            section.classList.add('is-entering');
+          }
+        }
+      });
+
+      if (firstVisible) {
+        firstVisible.classList.add('is-first-visible');
+        if (shouldScroll) {
+          const scrollTarget = catalogBand || firstVisible;
+          const headerOffset = header ? header.offsetHeight : 112;
+          const targetTop = scrollTarget.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        }
+      }
+
+      if (animateTransition && window.history && window.history.replaceState) {
+        const nextHash = isFiltered ? `#${target}` : '#products-catalog';
+        window.history.replaceState(null, '', nextHash);
+      }
+    };
+
+    // Honor direct category hash on page load (e.g. #karam, #sweets, #special)
+    const initialHash = window.location.hash.replace('#', '');
+    const validCategories = new Set(productSections.map((s) => s.getAttribute('data-category')));
+    const initialCategory = validCategories.has(initialHash) ? initialHash : 'all';
+    applyCategoryFilter(initialCategory, false, false);
+
     categoryPills.forEach((pill) => {
       pill.addEventListener('click', () => {
-        const target = pill.getAttribute('data-filter-category');
-        categoryPills.forEach((p) => {
-          const active = p === pill;
-          p.classList.toggle('is-active', active);
-          p.setAttribute('aria-pressed', String(active));
-        });
-        productSections.forEach((section) => {
-          const matches = target === 'all' || section.getAttribute('data-category') === target;
-          section.hidden = !matches;
-        });
+        const target = pill.getAttribute('data-filter-category') || 'all';
+        applyCategoryFilter(target, true, true);
+      });
+    });
+
+    // Make "Explore Products" jump directly to the product cards (All Products view, skipping banner)
+    document.querySelectorAll('a[href="#products-catalog"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (!catalogBand) return;
+        e.preventDefault();
+        applyCategoryFilter('all', true, true);
       });
     });
   }
