@@ -150,14 +150,20 @@
       });
     });
 
-    /* Home category showcase cards jump to #products and activate the chosen category pill */
+    /* Home category showcase cards activate the chosen filter pill and scroll directly to its products */
     document.querySelectorAll('[data-jump-category]').forEach((link) => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (e) => {
         const target = link.getAttribute('data-jump-category');
         const matchingPill = categoryPills.find(
           (p) => p.getAttribute('data-filter-category') === target
         );
+        const targetSection = document.getElementById(target);
         if (matchingPill) matchingPill.click();
+        if (targetSection) {
+          e.preventDefault();
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.replaceState(null, '', `#${target}`);
+        }
       });
     });
   }
