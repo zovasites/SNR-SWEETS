@@ -72,8 +72,8 @@
     });
   }
 
-  /* Single-page scroll-spy for Home -> Products -> About Us -> Enquiry -> Contact Us */
-  const spySections = ['home', 'products', 'about', 'enquiry', 'contact']
+  /* Single-page scroll-spy for Home -> Products -> Enquiry -> About Us -> Contact Us */
+  const spySections = ['home', 'products', 'enquiry', 'about', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const spyLinks = spySections.length
