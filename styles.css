@@ -3099,6 +3099,24 @@ div[id] {
   transform: scale(1.05);
 }
 
+.cat-split-card__media--collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  background: #F7F1E4;
+}
+
+.cat-split-card__tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.cat-split-card__tile img {
+  object-position: center 62%;
+}
+
 .cat-split-card__body {
   display: flex;
   flex-direction: column;
