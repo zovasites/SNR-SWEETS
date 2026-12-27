@@ -181,14 +181,20 @@
       if (catEl) catEl.textContent = card.getAttribute('data-product-category') || 'Karam';
       const titleText = card.getAttribute('data-product-title') || '';
       const tamilText = card.getAttribute('data-product-tamil') || '';
+      const priceText = card.getAttribute('data-product-price') || '';
       if (titleEl) titleEl.textContent = titleText;
       if (tamilEl) tamilEl.textContent = tamilText;
       if (descEl) descEl.textContent = card.getAttribute('data-product-desc') || '';
+      const priceEl = lightbox.querySelector('[data-lightbox-price]');
+      if (priceEl) {
+        priceEl.textContent = priceText;
+        priceEl.hidden = !priceText;
+      }
       const waBtn = lightbox.querySelector('a[href*="wa.me/"]');
       if (waBtn && titleText) {
-        const msg = tamilText
-          ? `Hello! I want to enquire about ${titleText} (${tamilText}) from SNR Varshinie — Keerthi Sweets & Snacks. Please share the details.`
-          : `Hello! I want to enquire about ${titleText} from SNR Varshinie — Keerthi Sweets & Snacks. Please share the details.`;
+        const namePart = tamilText ? `${titleText} (${tamilText})` : titleText;
+        const pricePart = priceText ? ` — ${priceText}` : '';
+        const msg = `Hello! I want to enquire about ${namePart}${pricePart} from SNR Varshinie — Keerthi Sweets & Snacks. Please share the details.`;
         waBtn.href = `https://wa.me/919842788333?text=${encodeURIComponent(msg)}`;
       }
     };
