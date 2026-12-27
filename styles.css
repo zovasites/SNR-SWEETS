@@ -3037,3 +3037,172 @@ div[id] {
     font-size: 0.78rem;
   }
 }
+
+/* ==========================================================================
+   Category Showcase Split Cards (Karam · Sweets · Special)
+   ========================================================================== */
+.category-showcase-band {
+  position: relative;
+  background: var(--ivory);
+  padding-block: clamp(2.8rem, 5.5vw, 4.5rem);
+  border-top: 3px solid var(--gold);
+  overflow: hidden;
+}
+
+.category-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.6vw, 2rem);
+}
+
+.cat-split-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  background: #F7F1E4;
+  border: 1px solid rgba(229, 217, 195, 0.95);
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 295px;
+  box-shadow: 0 18px 42px -22px rgba(11, 32, 61, 0.2);
+  transition: transform 0.35s var(--ease-heritage), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.cat-split-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(234, 160, 40, 0.65);
+  box-shadow: 0 26px 52px -22px rgba(11, 32, 61, 0.28);
+}
+
+.cat-split-card--featured {
+  grid-column: 1 / -1;
+  width: calc(50% - clamp(0.675rem, 1.3vw, 1rem));
+  justify-self: center;
+}
+
+.cat-split-card__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-dark);
+}
+
+.cat-split-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease-heritage);
+}
+
+.cat-split-card:hover .cat-split-card__media img {
+  transform: scale(1.05);
+}
+
+.cat-split-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.6rem, 3vw, 2.3rem) clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.cat-split-card__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brown-body);
+}
+
+.cat-split-card__ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.8rem 0 1.05rem;
+  width: 96px;
+}
+
+.cat-split-card__ornament > span {
+  flex: 1;
+  height: 1px;
+  background: rgba(11, 32, 61, 0.24);
+}
+
+.cat-split-card__diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-deep);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.cat-split-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--navy);
+  margin: 0 0 0.85rem;
+}
+
+.cat-split-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--brown-body);
+  max-width: 26ch;
+  margin: 0 0 1.4rem;
+}
+
+.cat-split-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.55rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--navy-mid), var(--navy));
+  color: var(--ivory);
+  border: 1px solid rgba(240, 188, 79, 0.45);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px -10px rgba(6, 20, 40, 0.55);
+  transition: transform 0.25s var(--ease-heritage), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.cat-split-card__btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #1B4680, var(--navy));
+  box-shadow: 0 14px 28px -10px rgba(6, 20, 40, 0.65);
+}
+
+.cat-split-card__btn svg {
+  color: var(--gold-light);
+  transition: transform 0.25s var(--ease-heritage);
+}
+
+.cat-split-card__btn:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1024px) {
+  .category-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-split-card--featured {
+    grid-column: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .cat-split-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .cat-split-card__media {
+    aspect-ratio: 4 / 3;
+  }
+}

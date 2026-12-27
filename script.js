@@ -149,6 +149,17 @@
         });
       });
     });
+
+    /* Home category showcase cards jump to #products and activate the chosen category pill */
+    document.querySelectorAll('[data-jump-category]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = link.getAttribute('data-jump-category');
+        const matchingPill = categoryPills.find(
+          (p) => p.getAttribute('data-filter-category') === target
+        );
+        if (matchingPill) matchingPill.click();
+      });
+    });
   }
 
   /* Product fullscreen lightbox viewer */
