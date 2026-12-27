@@ -841,6 +841,8 @@ button {
 
 .heritage-card-media__vel img {
   aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #FCF9F2;
 }
 
 .heritage-card-media__story img {
