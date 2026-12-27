@@ -3226,3 +3226,47 @@ div[id] {
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Instagram Contact Row & Footer Social Link */
+.btn-chip--ig {
+  background: linear-gradient(135deg, #833AB4, #E1306C, #F77737);
+  color: #FFFFFF;
+  border-color: rgba(247, 223, 158, 0.5);
+}
+
+.btn-chip--ig:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.phone-row__handle {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy);
+  word-break: break-word;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.05rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(255, 249, 237, 0.08);
+  border: 1px solid rgba(240, 188, 79, 0.42);
+  color: var(--gold-pale);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-heritage);
+}
+
+.footer-social:hover {
+  background: linear-gradient(135deg, #833AB4, #E1306C, #F77737);
+  border-color: rgba(247, 223, 158, 0.85);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
