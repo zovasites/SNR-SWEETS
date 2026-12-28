@@ -1833,6 +1833,21 @@ div[id] {
   box-shadow: 0 12px 26px -22px rgba(11, 32, 61, 0.32);
 }
 
+/* Adjust sticky offsets on pages without the 36px .top-strip */
+body:not(:has(.top-strip)) section[id],
+body:not(:has(.top-strip)) div[id],
+body:not(:has(.top-strip)) .heritage-band--catalog {
+  scroll-margin-top: 76px;
+}
+
+body:not(:has(.top-strip)) .products-section {
+  scroll-margin-top: 84px;
+}
+
+body:not(:has(.top-strip)) .catalog-sticky-bar {
+  top: 76px;
+}
+
 .catalog-sticky-bar .category-pills {
   margin-top: 0;
 }
